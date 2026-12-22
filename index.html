@@ -58,7 +58,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 .app{position:fixed;inset:0;display:flex;flex-direction:column;
   padding:calc(env(safe-area-inset-top) + 14px) calc(env(safe-area-inset-right) + 18px) calc(env(safe-area-inset-bottom) + 18px) calc(env(safe-area-inset-left) + 18px)}
 .hud{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:440px;width:100%;margin:0 auto;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
-.hud b{color:var(--ink-2);font-weight:600;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.hud b{white-space:nowrap;color:var(--ink-2);font-weight:600;letter-spacing:.08em;font-variant-numeric:tabular-nums}
 .bar{display:flex;gap:4px;flex:0 0 120px}
 .bar i{flex:1;height:4px;border-radius:2px;background:rgba(185,200,225,.18);transition:background .6s var(--ease),box-shadow .6s}
 .bar i.on{background:var(--gold);box-shadow:0 0 8px rgba(232,184,106,.55)}
@@ -289,7 +289,7 @@ h1,.big{font-family:var(--serif);font-weight:500;font-size:clamp(25px,7.4vw,34px
 
 <main class="app">
   <header class="hud" aria-hidden="true">
-    <span>Altitude <b id="alt">1 240 m</b></span>
+    <span><span id="alt-label">Altitude</span> <b id="alt">1 035 m</b></span>
     <span class="bar" id="bar"><i class="on"></i><i></i><i></i><i></i><i></i></span>
   </header>
 
@@ -393,7 +393,8 @@ h1,.big{font-family:var(--serif);font-weight:500;font-size:clamp(25px,7.4vw,34px
   var screens = [].slice.call(document.querySelectorAll('.screen'));
   var bars = [].slice.call(document.querySelectorAll('#bar i'));
   var alt = document.getElementById('alt');
-  var altitudes = ['1 240 m','1 780 m','2 310 m','2 860 m','3 412 m · Sommet'];
+  var altitudes = ['1 035 m','1 900 m','2 750 m','3 800 m','4 806 m'];
+  var altLabel = document.getElementById('alt-label');
   var asks = [
     "Alors, ton cadeau d'anniversaire t'a plu\u00a0?",
     "T'es sûr qu'il ne t'a pas plu\u00a0?",
@@ -416,6 +417,7 @@ h1,.big{font-family:var(--serif);font-weight:500;font-size:clamp(25px,7.4vw,34px
     root.style.setProperty('--k', n);
     root.setAttribute('data-step', n);
     alt.textContent = altitudes[n];
+    altLabel.textContent = n === 4 ? 'Sommet' : 'Altitude';
     bars.forEach(function(b,i){ b.classList.toggle('on', i <= n); });
     setTimeout(function(){ busy = false; }, 520);
   }
