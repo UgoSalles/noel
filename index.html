@@ -122,15 +122,17 @@ h1,.big{font-family:var(--serif);font-weight:500;font-size:clamp(25px,7.4vw,34px
 .badge strong{display:block;font-family:var(--serif);font-weight:500;font-size:19px;margin-top:3px}
 .msg .line{opacity:0;transform:translateY(8px)}
 .msg p.big{font-size:clamp(22px,6.4vw,29px)}
-.msg p.xmas{font-size:clamp(30px,9vw,42px);color:var(--gold-2);margin-top:18px}
+.msg p.sub{font-family:var(--serif);font-style:italic;font-size:clamp(17px,4.8vw,20px);line-height:1.35;color:var(--ink-2);margin-top:12px}
+.msg p.xmas{font-size:clamp(30px,9vw,42px);color:var(--gold-2);margin-top:16px}
 .sign{margin-top:14px;font-family:var(--serif);font-style:italic;font-size:18px;color:var(--ink-2)}
 .again{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;padding:0 4px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
 .reveal.on .badge{animation:pop .7s var(--ease) .5s forwards}
 .reveal.on .line{animation:rise .8s var(--ease) forwards}
 .reveal.on .line:nth-child(1){animation-delay:1.3s}
-.reveal.on .line:nth-child(2){animation-delay:2.3s}
+.reveal.on .line:nth-child(2){animation-delay:2.1s}
 .reveal.on .line:nth-child(3){animation-delay:2.9s}
-.reveal.on .line:nth-child(4){animation-delay:3.4s}
+.reveal.on .line:nth-child(4){animation-delay:3.5s}
+.reveal.on .line:nth-child(5){animation-delay:3.9s}
 @keyframes pop{to{opacity:1;transform:none}}
 @keyframes rise{to{opacity:1;transform:none}}
 
@@ -309,7 +311,7 @@ h1,.big{font-family:var(--serif);font-weight:500;font-size:clamp(25px,7.4vw,34px
       <button class="tap" data-next>
         <div class="card" style="width:100%">
           <div class="kicker">Inventaire</div>
-          <p class="big">Bon. Mais il manque encore des choses à ton setup.</p>
+          <p class="big">Bon. Mais ton setup n'est pas encore complet.</p>
           <div class="hint"><svg width="12" height="8" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>Touche pour continuer</div>
         </div>
       </button>
@@ -320,7 +322,7 @@ h1,.big{font-family:var(--serif);font-weight:500;font-size:clamp(25px,7.4vw,34px
       <button class="tap" data-next>
         <div class="card" style="width:100%">
           <div class="kicker">Ton tour</div>
-          <p class="big">Cette fois, je te laisse choisir ce que tu préfères.</p>
+          <p class="big">Cette fois, c'est toi qui choisis.</p>
           <div class="hint"><svg width="12" height="8" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>Touche pour continuer</div>
         </div>
       </button>
@@ -375,7 +377,8 @@ h1,.big{font-family:var(--serif);font-weight:500;font-size:clamp(25px,7.4vw,34px
         <span><small>Succès débloqué</small><strong id="badge-name">Deuxième écran</strong></span>
       </div>
       <div class="card msg">
-        <p class="big line">Le jour où tu prends ton nouvel écran ou ton nouveau bureau, je participe à l'achat.</p>
+        <p class="big line" id="final">Ton deuxième écran, tu n'auras pas à le porter seul. Le jour où tu te lances, je serai là pour t'épauler.</p>
+        <p class="sub line" id="final-sub">Un petit coup de pouce de Noël, pour qu'il arrive plus vite sur ton bureau.</p>
         <p class="big xmas line">Joyeux Noël.</p>
         <p class="sign line">Ugo</p>
         <div class="line"><button class="again" id="again">Revoir</button></div>
@@ -396,7 +399,8 @@ h1,.big{font-family:var(--serif);font-weight:500;font-size:clamp(25px,7.4vw,34px
     "T'es sûr qu'il ne t'a pas plu\u00a0?",
     "Vraiment sûr\u00a0? Réfléchis bien.",
     "Mauvaise réponse. On recommence.",
-    "Je peux tenir toute la soirée. Il t'a plu\u00a0?"
+    "Je peux tenir toute la soirée. Il t'a plu\u00a0?",
+    "Dernière chance. Enfin, pas vraiment."
   ];
   var step = 0, noCount = 0, busy = false;
   var q = document.getElementById('q');
@@ -420,7 +424,7 @@ h1,.big{font-family:var(--serif);font-weight:500;font-size:clamp(25px,7.4vw,34px
   document.getElementById('no').addEventListener('click', function(){
     if (busy) return;
     noCount++;
-    var text = asks[1 + ((noCount - 1) % 4)];
+    var text = asks[1 + ((noCount - 1) % 5)];
     q.classList.add('fade');
     setTimeout(function(){ q.textContent = text; q.classList.remove('fade'); }, 200);
   });
@@ -430,6 +434,10 @@ h1,.big{font-family:var(--serif);font-weight:500;font-size:clamp(25px,7.4vw,34px
 
   var items = [].slice.call(document.querySelectorAll('.item'));
   var names = { screen: 'Deuxième écran', desk: 'Nouveau bureau' };
+  var finals = {
+    screen: ["Ton deuxième écran, tu n'auras pas à le porter seul. Le jour où tu te lances, je serai là pour t'épauler.", "Un petit coup de pouce de Noël, pour qu'il arrive plus vite sur ton bureau."],
+    desk: ["Ton nouveau bureau, tu n'auras pas à le porter seul. Le jour où tu te lances, je serai là pour t'épauler.", "Un petit coup de pouce de Noël, pour qu'il arrive plus vite chez toi."]
+  };
   items.forEach(function(el){
     el.addEventListener('click', function(){
       if (busy || step !== 3) return;
@@ -437,6 +445,8 @@ h1,.big{font-family:var(--serif);font-weight:500;font-size:clamp(25px,7.4vw,34px
       var c = el.getAttribute('data-choice');
       items.forEach(function(o){ o.classList.toggle(o === el ? 'lit' : 'dim', true); });
       document.getElementById('badge-name').textContent = names[c];
+      document.getElementById('final').textContent = finals[c][0];
+      document.getElementById('final-sub').textContent = finals[c][1];
       var ico = document.getElementById('badge-ico');
       ico.innerHTML = document.getElementById('art-' + c).outerHTML.replace(/id="[^"]*"/g, '');
       var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
